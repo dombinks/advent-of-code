@@ -36,6 +36,7 @@ func GetSections(input string) []string {
 }
 
 func GetBoard(input string) [][]byte {
+	input = strings.TrimSuffix(input, "\n")
 	rows := strings.Split(input, "\n")
 	board := make([][]byte, len(rows))
 	for i := range rows {
@@ -48,8 +49,8 @@ func GetBoard(input string) [][]byte {
 	return board
 }
 
-func OnBoard(board [][]byte, x int, y int) bool {
-	return x >= 0 && x < len(board) && y >= 0 && y < len(board[0])
+func OnBoard(board [][]byte, y int, x int) bool {
+	return y >= 0 && y < len(board) && x >= 0 && x < len(board[0])
 }
 
 func FindOnBoard(board [][]byte, target byte) Pos {

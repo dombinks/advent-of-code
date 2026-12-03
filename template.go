@@ -1,32 +1,16 @@
 package main
 
 import (
-	"errors"
+	"advent-of-code/utils"
 	"fmt"
 	"os"
 )
 
-func check(e error) {
-	if e != nil {
-		panic(e)
-	}
-}
-
-func getPart() string {
-	args := os.Args[1:]
-
-	if len(args) == 0 || (args[0] != "1" && args[0] != "2") {
-		panic(errors.New("no part specified"))
-	} else {
-		return args[0]
-	}
-}
-
 func main() {
-	data, err := os.ReadFile("example.txt")
-	check(err)
+	data, err := os.ReadFile("day00.txt")
+	utils.Check(err)
 	input := string(data)
-	part := getPart()
+	part := utils.GetPart()
 
 	if part == "1" {
 		fmt.Println(part1(input))
