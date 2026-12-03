@@ -1,6 +1,10 @@
 package utils
 
-import "strings"
+import (
+	"errors"
+	"os"
+	"strings"
+)
 
 type Pos struct {
 	Y, X int
@@ -9,6 +13,16 @@ type Pos struct {
 func Check(e error) {
 	if e != nil {
 		panic(e)
+	}
+}
+
+func GetPart() string {
+	args := os.Args[1:]
+
+	if len(args) == 0 || (args[0] != "1" && args[0] != "2") {
+		panic(errors.New("no part specified"))
+	} else {
+		return args[0]
 	}
 }
 
