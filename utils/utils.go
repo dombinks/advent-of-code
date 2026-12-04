@@ -35,6 +35,21 @@ func GetSections(input string) []string {
 	return strings.Split(input, "X")
 }
 
+func SplitN(input string, n int) []string {
+	parts := make([]string, 0)
+	i := 0
+	for i + n - 1 < len(input) {
+		parts = append(parts, input[i:i+n])
+		i += n
+	}
+
+	if i < len(input) {
+		parts = append(parts, input[i:])
+	}
+
+	return parts
+}
+
 func GetBoard(input string) [][]byte {
 	input = strings.TrimSuffix(input, "\n")
 	rows := strings.Split(input, "\n")
