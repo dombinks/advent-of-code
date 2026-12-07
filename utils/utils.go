@@ -3,6 +3,7 @@ package utils
 import (
 	"errors"
 	"os"
+	"slices"
 	"strings"
 )
 
@@ -48,6 +49,17 @@ func SplitN(input string, n int) []string {
 	}
 
 	return parts
+}
+
+func SlicesSubtract[T comparable](xs []T, ys []T) []T {
+	for _, y := range ys {
+		if slices.Contains(xs, y) {
+			i := slices.Index(xs, y)
+			xs = slices.Delete(xs, i, i+1)
+		}
+	}
+
+	return xs
 }
 
 func GetBoard(input string) [][]byte {
