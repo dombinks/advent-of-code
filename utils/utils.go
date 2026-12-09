@@ -2,6 +2,7 @@ package utils
 
 import (
 	"errors"
+	"fmt"
 	"os"
 	"slices"
 	"strings"
@@ -60,6 +61,15 @@ func SlicesSubtract[T comparable](xs []T, ys []T) []T {
 	}
 
 	return xs
+}
+
+func PrintBoard(board [][]byte) {
+	for i := 0; i < len(board); i++ {
+		for j := 0; j < len(board[i]); j++ {
+			fmt.Print(string(board[i][j]))
+		}
+		fmt.Print("\n")
+	}
 }
 
 func GetBoard(input string) [][]byte {
