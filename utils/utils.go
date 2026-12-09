@@ -63,15 +63,6 @@ func SlicesSubtract[T comparable](xs []T, ys []T) []T {
 	return xs
 }
 
-func PrintBoard(board [][]byte) {
-	for i := 0; i < len(board); i++ {
-		for j := 0; j < len(board[i]); j++ {
-			fmt.Print(string(board[i][j]))
-		}
-		fmt.Print("\n")
-	}
-}
-
 func GetBoard(input string) [][]byte {
 	input = strings.TrimSuffix(input, "\n")
 	rows := strings.Split(input, "\n")
@@ -84,6 +75,15 @@ func GetBoard(input string) [][]byte {
 	}
 
 	return board
+}
+
+func PrintBoard(board [][]byte) {
+	for i := 0; i < len(board); i++ {
+		for j := 0; j < len(board[i]); j++ {
+			fmt.Print(string(board[i][j]))
+		}
+		fmt.Print("\n")
+	}
 }
 
 func OnBoard(board [][]byte, y int, x int) bool {
